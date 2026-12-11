@@ -1,0 +1,16 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Yerel araç ayarları
+.claude/
+.env
+.env.*
+
+# Sistem
+.DS_Store
+Thumbs.db
