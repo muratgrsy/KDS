@@ -9,6 +9,13 @@ const PRESETS = [
   { id: "buyume", name: "Büyüyen pazar", w: { market: 22, growth: 22, rms: 10, potential: 14, profit: 12, loss_prob: 6, lpi: 4, delivery_days: 3, internet: 4, mp_fit: 3 } },
 ];
 
+// Ağırlıklar hazır profillerden birine eşitse onun adı, değilse "Özel".
+export function presetName(weights, criteria) {
+  const defaults = Object.fromEntries(criteria.map((c) => [c.key, Math.round(c.weight * 100)]));
+  const p = [{ name: "Dengeli", w: defaults }, ...PRESETS].find((x) => criteria.every((c) => x.w[c.key] === weights[c.key]));
+  return p?.name ?? "Özel";
+}
+
 export default function Weights({ criteria, weights, setWeights }) {
   const [mode, setMode] = useState("sliders");
   const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;

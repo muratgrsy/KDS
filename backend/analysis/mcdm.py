@@ -36,18 +36,26 @@ def topsis(X, weights, benefit):
 
 
 def sensitivity(X, weights, benefit, factors=(0.5, 0.75, 1.25, 1.5, 2.0)):
-    """Her kriterin ağırlığı tek tek değiştirilir; birinci sıradaki alternatif değişiyor mu?"""
+    """Her kriterin ağırlığı tek tek değiştirilir; birinci sıradaki alternatif değişiyor mu?
+    lead: ilk analizdeki birincinin puanı − en yakın rakibin puanı (negatifse birinci değişmiştir; tornado grafiği için)."""
     w = np.asarray(weights, dtype=float)
-    base_top = int(np.argmax(topsis(X, w, benefit)))
+    base = topsis(X, w, benefit)
+    base_top = int(np.argmax(base))
+
+    def lead(s):
+        others = np.delete(s, base_top)
+        return float(s[base_top] - others.max()) if len(others) else None
+
     out, stable, total = [], 0, 0
     for j in range(len(w)):
         changes = []
         for f in factors:
             w2 = w.copy()
             w2[j] *= f
-            top = int(np.argmax(topsis(X, w2, benefit)))
+            s = topsis(X, w2, benefit)
+            top = int(np.argmax(s))
             total += 1
             stable += top == base_top
-            changes.append({"factor": f, "top": top})
+            changes.append({"factor": f, "top": top, "lead": lead(s)})
         out.append({"criterion": j, "runs": changes})
-    return {"base_top": base_top, "stability": stable / total, "criteria": out}
+    return {"base_top": base_top, "base_lead": lead(base), "stability": stable / total, "criteria": out}

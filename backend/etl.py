@@ -49,8 +49,9 @@ def fetch_trade(countries, products):
     m49_to_iso = dict(zip(countries.m49, countries.iso3))
     reporters = ",".join(str(m) for m in countries.m49)
     codes = list(products.hs4) + ["TOTAL"]
-    # Önizleme API'si istek başına 1 yıl ve 500 satır kabul ediyor; ürünleri iki parçaya bölüyoruz.
-    chunks = [codes[: len(codes) // 2], codes[len(codes) // 2 :]]
+    # Önizleme API'si istek başına 1 yıl ve 500 satır kabul ediyor (ülke × ürün × 2 ortak); ürünleri parçalara bölüyoruz.
+    size = max(1, 500 // (len(countries) * 2))
+    chunks = [codes[i : i + size] for i in range(0, len(codes), size)]
     rows = []
     for year in YEARS:
         for chunk in chunks:

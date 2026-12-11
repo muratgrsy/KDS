@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, Check, Compass, Type, X } from "lucide-react";
 
 const GLOSSARY = [
-  ["Rota", "Bir ülke ile bir pazaryerinin birlikte seçimi. Örneğin Almanya + Amazon. Sistem 37 rotayı karşılaştırır."],
+  ["Rota", "Bir ülke ile bir pazaryerinin birlikte seçimi. Örneğin Almanya + Amazon. Sistem tüm olası rotaları karşılaştırır."],
   ["HS kodu", "Ürünlerin gümrükte sınıflandırıldığı uluslararası kod. Ticaret verileri bu koda göre tutulur."],
   ["Eleme (kural motoru)", "EĞER–İSE kurallarıyla uygun olmayan rotaları çıkarır: el yapımı olmayan ürün için Etsy, zarar ettiren fiyat gibi."],
   ["TOPSIS", "Her rotanın, tüm kriterlerde en iyi olan hayali rotaya ne kadar yakın olduğunu ölçer. 1'e yakın skor daha iyidir."],

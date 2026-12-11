@@ -10,8 +10,12 @@ FOOD_REG = {
     "SAU": "Suudi Arabistan'a gıda ihracatı için SFDA kaydı gerekir.",
     "ARE": "BAE'ye gıda ihracatı için ürün kaydı (ZAD/belediye) gerekir.",
     "GBR": "Birleşik Krallık'a gıda ihracatında sağlık sertifikası ve UK etiketleme kuralları geçerlidir.",
+    "AUS": "Avustralya'ya gıda ihracatı Imported Food Inspection Scheme denetimine ve sıkı biyogüvenlik kurallarına tabidir.",
+    "QAT": "Katar'a gıda ihracatında Sağlık Bakanlığı ürün kaydı ve helal sertifikası istenir.",
+    "KWT": "Kuveyt'e gıda ihracatında Gıda ve Beslenme Kurumu ürün kaydı ve helal sertifikası istenir.",
+    "AZE": "Azerbaycan'a gıda ihracatında AGTA (Gıda Güvenliği Ajansı) uygunluk belgesi gerekir.",
 }
-COSMETIC_HS = {"3304", "3401"}
+COSMETIC_HS = {"3303", "3304", "3305", "3401"}
 
 
 def evaluate(alt, product, user):

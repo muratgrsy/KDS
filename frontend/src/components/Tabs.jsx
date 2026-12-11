@@ -28,10 +28,65 @@ export function Eliminated({ rows }) {
   );
 }
 
+// Tornado: her kriterin ağırlığı yarıya inince / iki katına çıkınca birincinin rakibine farkı nasıl değişir?
+function Tornado({ sens, criteria }) {
+  const pts = (v) => v * 100; // TOPSIS puan farkını 100'lük ölçekte göster
+  const fmt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(pts(v)).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`;
+  const rows = sens.criteria.map((c) => {
+    const lo = c.runs.find((r) => r.factor === 0.5).lead;
+    const hi = c.runs.find((r) => r.factor === 2).lead;
+    return { key: c.key, name: criteria.find((x) => x.key === c.key).name, lo, hi, flips: lo < 0 || hi < 0 };
+  }).sort((a, b) => Math.abs(b.hi - b.lo) - Math.abs(a.hi - a.lo));
+
+  const base = sens.base_lead;
+  const vals = rows.flatMap((r) => [r.lo, r.hi]).concat(base, 0);
+  const [min, max] = [Math.min(...vals), Math.max(...vals)];
+  const pad = (max - min) * 0.08 || 0.01;
+  const W = 680, L = 190, R = W - 24, ROW = 30, TOP = 34, H = TOP + rows.length * ROW + 30;
+  const x = (v) => L + ((v - (min - pad)) / (max - min + 2 * pad)) * (R - L);
+  const bar = (v, cls) => {
+    const [a, b] = [x(base), x(v)].sort((p, q) => p - q);
+    return <rect className={cls} x={a} width={Math.max(b - a, 1.5)} height={10} rx={3} />;
+  };
+
+  return (
+    <figure className="tornado">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Duyarlılık (tornado) grafiği: kriter ağırlıkları değişince birinci rotanın rakibine farkı">
+        <line className="t-zero" x1={x(0)} x2={x(0)} y1={TOP - 12} y2={H - 26} />
+        <text className="t-zero-label" x={x(0)} y={TOP - 18} textAnchor="middle">Birinci değişir</text>
+        <line className="t-base" x1={x(base)} x2={x(base)} y1={TOP - 12} y2={H - 26} />
+        <text className="t-base-label" x={x(base)} y={H - 10} textAnchor="middle">Şu anki fark {fmt(base)}</text>
+        {rows.map((r, i) => (
+          <g key={r.key} transform={`translate(0 ${TOP + i * ROW})`}>
+            <text className={r.flips ? "t-name flip" : "t-name"} x={L - 10} y={14} textAnchor="end">{r.flips ? "⚠ " : ""}{r.name}</text>
+            {bar(r.lo, "t-lo")}
+            <g transform="translate(0 11)">{bar(r.hi, "t-hi")}</g>
+            <title>{`${r.name}: ağırlık yarıya inerse fark ${fmt(r.lo)}, iki katına çıkarsa ${fmt(r.hi)} puan`}</title>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        <span className="key"><i className="k-lo" />Ağırlık yarıya inerse</span>
+        <span className="key"><i className="k-hi" />Ağırlık iki katına çıkarsa</span>
+        <span className="muted">Kesikli kırmızı çizginin soluna geçen çubuk, birinci rotayı değiştirir.</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Sensitivity({ sens, criteria, label }) {
   const factors = sens.criteria[0].runs.map((r) => r.factor);
   return (
     <>
+      {sens.base_lead != null && (
+        <>
+          <p className="prose">
+            <b>Duyarlılık grafiği.</b> Birinci rotanın en yakın rakibine puan farkı, her kriterin ağırlığı yarıya inince ve
+            iki katına çıkınca nasıl değişiyor? En üstteki kriter sonucu en çok etkileyendir; ⚠ işaretli kriterlerde birinci rota değişebilir.
+          </p>
+          <Tornado sens={sens} criteria={criteria} />
+        </>
+      )}
       <p className="prose">
         Her kriterin ağırlığı tek tek 0,5 ile 2 katı arasında değiştirildi. Vurgulu hücrelerde birinci sıradaki rota
         değişiyor. Şu anki birinci: <b>{label(sens.base_top)}</b>. Denemelerin {fmtPct(sens.stability)} kadarında birinci değişmedi.
