@@ -40,6 +40,16 @@ def test_unit_profit_breakdown_adds_up():
     assert np.isclose(p["profit"], 45) and np.isclose(p["margin"], 0.45)
 
 
+def test_break_even_price_zeroes_profit():
+    c = {"vat_pct": 20}
+    z = {"base_usd": 8, "per_kg_usd": 5}
+    mp = {"commission_pct": 10, "per_item_fee_usd": 0.4, "monthly_fee_usd": 40}
+    be = profit.break_even_price(30, 1, c, z, mp, duty_pct=5, monthly_capacity=100)
+    # 30 maliyet + 13 kargo + 2,15 gümrük + 0,4 aylık pay + 0,4 adet ücreti = 45,95; eğim 1/1,2 − 0,1 -> ~62,66 USD
+    assert np.isclose(profit.unit_profit(be, 30, 1, c, z, mp, 5, 100)["profit"], 0)
+    assert np.isclose(be, 45.95 / (1 / 1.2 - 0.1))
+
+
 def test_monte_carlo_matches_deterministic_mean():
     c = {"vat_pct": 20}
     z = {"base_usd": 8, "per_kg_usd": 5}

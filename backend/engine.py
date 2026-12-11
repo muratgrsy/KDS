@@ -120,6 +120,7 @@ class Engine:
                     "id": f"{iso3}-{mp.id}", "iso3": iso3, "country": c.name_tr, "marketplace": mp["name"],
                     "mp_id": mp.id, "breakdown": {k: float(v) for k, v in det.items()}, "monte_carlo": mc,
                     "warnings": warns,
+                    "break_even_price": profit.break_even_price(cost_usd, req["weight_kg"], *args),
                 }
                 if out:
                     eliminated.append({**row, "reasons": reasons})

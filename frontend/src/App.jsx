@@ -13,6 +13,7 @@ import { Eliminated, Models, Sensitivity } from "./components/Tabs.jsx";
 import { fmtPct, fmtUSD } from "./format.js";
 import { motion } from "motion/react";
 import GlassMap from "./components/GlassMap.jsx";
+import WhatIf from "./components/WhatIf.jsx";
 import { ScoreBars, CriteriaRadar } from "./components/Charts.jsx";
 import BlurText from "./components/bits/BlurText.jsx";
 import CountUp from "./components/bits/CountUp.jsx";
@@ -42,6 +43,7 @@ export default function App() {
   const [tab, setTab] = useState("eliminated");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [base, setBase] = useState(null);
 
   useEffect(() => {
     api.meta()
@@ -73,6 +75,12 @@ export default function App() {
       const [r] = await Promise.all([api.analyze(payload), new Promise((ok) => setTimeout(ok, screen === "form" ? 1600 : 0))]);
       setRequest(payload);
       setResult(r);
+      // "Ne olursa?" kıyaslaması için formdan gelen ilk analiz başlangıç noktası olarak saklanır.
+      if (screen === "form") {
+        const t = r.ranking[0];
+        setBase({ req: { ...payload, usd_try: r.usd_try }, topId: t?.id ?? null, topLabel: t ? `${t.country} · ${t.marketplace}` : "kârlı rota yok",
+          profit: t?.monte_carlo.mean ?? null, elim: r.eliminated.length });
+      }
       // Yeni analizde ilk rota seçilir; yalnızca öncelik değişince kullanıcının seçimi korunur.
       setSelected((s) => (screen === "results" && r.ranking.some((x) => x.id === s) ? s : r.ranking[0]?.id ?? null));
       setScreen((s) => {
@@ -86,13 +94,13 @@ export default function App() {
     }
   }, [form, weights, screen]);
 
-  // Öncelikler değişince sıralama kendiliğinden güncellenir (what-if)
+  // Sonuç ekranında öncelikler ya da "Ne olursa?" sürgüleri değişince analiz kendiliğinden yenilenir.
   useEffect(() => {
-    if (!result) return;
-    const t = setTimeout(() => run(), 200);
+    if (!result || screen !== "results") return;
+    const t = setTimeout(() => run(), 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weights]);
+  }, [weights, form.price_usd, form.unit_cost_try, form.usd_try]);
 
   // Örnek işletme: formu doldurur ve analizi tek tıkla çalıştırır.
   const loadExample = (ex) => {
@@ -225,6 +233,13 @@ export default function App() {
                     </motion.button>
                   ))}
                 </div>
+              )}
+
+              {base && (
+                <section className="card span-12">
+                  <div className="card-head"><h3>Ne olursa?</h3><span className="card-note">Fiyat, maliyet ya da kur değişirse öneri nasıl etkilenir?</span></div>
+                  <WhatIf form={form} setForm={setForm} base={base} first={first} row={row} eliminated={result.eliminated} loading={loading} />
+                </section>
               )}
 
               {row && (
