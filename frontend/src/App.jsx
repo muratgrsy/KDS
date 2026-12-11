@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Filter, Scale, ListOrdered, Printer, Plane, Database, ArrowLeft, Table2, Map as MapIcon } from "lucide-react";
 import { api } from "./api.js";
 import { EXAMPLES } from "./examples.js";
@@ -15,6 +15,7 @@ import { motion } from "motion/react";
 import GlassMap from "./components/GlassMap.jsx";
 import WhatIf from "./components/WhatIf.jsx";
 import Compare from "./components/Compare.jsx";
+import Scenarios from "./components/Scenarios.jsx";
 import { ScoreBars, CriteriaRadar } from "./components/Charts.jsx";
 import BlurText from "./components/bits/BlurText.jsx";
 import CountUp from "./components/bits/CountUp.jsx";
@@ -45,6 +46,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [base, setBase] = useState(null);
+  const rebase = useRef(false); // kayıtlı senaryo yüklenince "Ne olursa?" başlangıcı yenilensin
 
   useEffect(() => {
     api.meta()
@@ -77,7 +79,8 @@ export default function App() {
       setRequest(payload);
       setResult(r);
       // "Ne olursa?" kıyaslaması için formdan gelen ilk analiz başlangıç noktası olarak saklanır.
-      if (screen === "form") {
+      if (screen === "form" || rebase.current) {
+        rebase.current = false;
         const t = r.ranking[0];
         setBase({ req: { ...payload, usd_try: r.usd_try }, topId: t?.id ?? null, topLabel: t ? `${t.country} · ${t.marketplace}` : "kârlı rota yok",
           profit: t?.monte_carlo.mean ?? null, elim: r.eliminated.length });
@@ -95,13 +98,21 @@ export default function App() {
     }
   }, [form, weights, screen]);
 
-  // Sonuç ekranında öncelikler ya da "Ne olursa?" sürgüleri değişince analiz kendiliğinden yenilenir.
+  // Sonuç ekranında öncelikler, "Ne olursa?" sürgüleri ya da yüklenen senaryo değişince analiz kendiliğinden yenilenir.
   useEffect(() => {
     if (!result || screen !== "results") return;
     const t = setTimeout(() => run(), 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weights, form.price_usd, form.unit_cost_try, form.usd_try]);
+  }, [weights, form]);
+
+  const loadScenario = (s) => {
+    rebase.current = true;
+    setQuery(s.query);
+    setWeights(s.weights);
+    setForm(s.form);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Örnek işletme: formu doldurur ve analizi tek tıkla çalıştırır.
   const loadExample = (ex) => {
@@ -277,6 +288,11 @@ export default function App() {
                   <Compare rows={top} criteria={meta.criteria} />
                 </section>
               )}
+
+              <section className="card span-12">
+                <div className="card-head"><h3>Kayıtlı senaryolar</h3><span className="card-note">Farklı denemeleri kaydedip yan yana karşılaştırın</span></div>
+                <Scenarios form={form} weights={weights} criteria={meta.criteria} query={query} request={request} result={result} product={product} onLoad={loadScenario} />
+              </section>
 
               <section className="card span-12">
                 <div className="card-head"><h3>Daha fazla analiz</h3></div>
