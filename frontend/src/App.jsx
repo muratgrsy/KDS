@@ -14,6 +14,7 @@ import { fmtPct, fmtUSD } from "./format.js";
 import { motion } from "motion/react";
 import GlassMap from "./components/GlassMap.jsx";
 import WhatIf from "./components/WhatIf.jsx";
+import Compare from "./components/Compare.jsx";
 import { ScoreBars, CriteriaRadar } from "./components/Charts.jsx";
 import BlurText from "./components/bits/BlurText.jsx";
 import CountUp from "./components/bits/CountUp.jsx";
@@ -267,6 +268,13 @@ export default function App() {
                   {view === "table"
                     ? <Ranking rows={top} selected={selected} onSelect={pick} />
                     : <RouteMap countries={meta.countries} ranking={top} eliminated={result.eliminated} selected={selected} onSelect={pick} />}
+                </section>
+              )}
+
+              {top.length > 1 && (
+                <section className="card span-12">
+                  <div className="card-head"><h3>Rota karşılaştırma</h3><span className="card-note">İki rotayı seçin, her kriterde hangisinin önde olduğunu görün</span></div>
+                  <Compare rows={top} criteria={meta.criteria} />
                 </section>
               )}
 
