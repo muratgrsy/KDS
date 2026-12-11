@@ -61,3 +61,7 @@ def test_hs_match_turkish_suffixes():
     assert m.match("el yapımı seramik kupalar")[0]["hs"] == "6912"
     assert m.match("ZEYTİNYAĞI")[0]["hs"] == "1509"
     assert m.match("deri cüzdan")[0]["hs"] == "4202"
+    # Yeni kategoriler
+    assert m.match("çam balı")[0]["hs"] == "0409"
+    assert m.match("bakır cezve")[0]["hs"] == "7418"
+    assert m.match("ipek eşarp")[0]["hs"] == "6214"

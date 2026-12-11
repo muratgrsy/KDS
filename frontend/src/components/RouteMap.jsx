@@ -14,11 +14,11 @@ const land = feature(world, world.objects.countries).features.filter((f) => f.id
 
 export default function RouteMap({ countries, ranking, eliminated, selected, onSelect }) {
   const { projection, path } = useMemo(() => {
-    // Yalnızca 12 hedef ülkenin bulunduğu kuşağa odaklan; Avrupa tüm dünya görünümünde çok küçük kalıyor.
-    const frame = { type: "MultiPoint", coordinates: [[-122, 18], [-122, 60], [143, 18], [143, 60], [10, 64], [10, 14]] };
+    // Yalnızca hedef ülkelerin bulunduğu alana odaklan; Avrupa tüm dünya görünümünde çok küçük kalıyor.
+    const frame = { type: "MultiPoint", coordinates: countries.flatMap((c) => [[c.lon - 12, c.lat + 8], [c.lon + 12, c.lat - 8]]) };
     const p = geoEqualEarth().rotate([-10, 0]).fitExtent([[8, 8], [W - 8, H - 8]], frame);
     return { projection: p, path: geoPath(p) };
-  }, []);
+  }, [countries]);
 
   const best = useMemo(() => {
     const m = {};

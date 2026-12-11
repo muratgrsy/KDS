@@ -131,8 +131,8 @@ export default function App() {
                 <BlurText text="İhracata nereden başlamalı?" animateBy="words" delay={140} trigger="load" />
               </div>
               <motion.p className="lead" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                Üç kısa soruyu cevaplayın. Sistem 12 ülke ve 7 pazaryerinden oluşan 37 satış rotasını gerçek ticaret
-                verisiyle karşılaştırsın, size en uygununu gerekçesiyle önersin.
+                Üç kısa soruyu cevaplayın. Sistem {meta ? `${meta.countries.length} ülke ve ${meta.marketplaces.length} pazaryerinden oluşan ${meta.marketplaces.reduce((n, m) => n + m.countries.length, 0)}` : "onlarca"} satış
+                rotasını gerçek ticaret verisiyle karşılaştırsın, size en uygununu gerekçesiyle önersin.
               </motion.p>
               <ol className="how">
                 {HOW.map(([Icon, title, text], i) => (
