@@ -26,6 +26,16 @@ def test_ahp_consistent_matrix():
     json.dumps(r)  # API yanıtı olarak serileştirilebilmeli (numpy tipleri sızmamalı)
 
 
+def test_sensitivity_lead_sign_matches_top_change():
+    # İki alternatif, iki fayda kriteri: biri kriter1'de, öteki kriter2'de güçlü.
+    X = [[10, 4], [4, 9]]
+    s = mcdm.sensitivity(X, [0.6, 0.4], [True, True])
+    assert s["base_top"] == 0 and s["base_lead"] > 0
+    for c in s["criteria"]:
+        for r in c["runs"]:
+            assert (r["lead"] > 0) == (r["top"] == s["base_top"])
+
+
 def test_ahp_inconsistent_matrix_flagged():
     r = mcdm.ahp([[1, 9, 1 / 9], [1 / 9, 1, 9], [9, 1 / 9, 1]])
     assert not r["consistent"]

@@ -168,8 +168,9 @@ class Engine:
         result["sensitivity"] = {
             "stability": sens["stability"],
             "base_top": kept[sens["base_top"]]["id"],
+            "base_lead": sens["base_lead"],
             "criteria": [{"key": KEYS[c["criterion"]],
-                          "runs": [{"factor": r["factor"], "top": kept[r["top"]]["id"]} for r in c["runs"]]}
+                          "runs": [{"factor": r["factor"], "top": kept[r["top"]]["id"], "lead": r["lead"]} for r in c["runs"]]}
                          for c in sens["criteria"]],
         }
         return result
