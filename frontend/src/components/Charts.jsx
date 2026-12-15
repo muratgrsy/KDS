@@ -1,6 +1,6 @@
 import { Bar, BarChart, Cell, LabelList, PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const SHORT = {
+export const SHORT = {
   market: "Pazar", growth: "Büyüme", rms: "Rekabet", potential: "Potansiyel", profit: "Kâr",
   loss_prob: "Düşük risk", lpi: "Lojistik", delivery_days: "Hızlı teslim", internet: "Dijital", mp_fit: "Pazaryeri",
 };

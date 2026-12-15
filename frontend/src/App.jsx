@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Filter, Scale, ListOrdered, Printer, Plane, Database, ArrowLeft, Table2, Map as MapIcon } from "lucide-react";
 import { api } from "./api.js";
 import { EXAMPLES } from "./examples.js";
@@ -13,6 +13,9 @@ import { Eliminated, Models, Sensitivity } from "./components/Tabs.jsx";
 import { fmtPct, fmtUSD } from "./format.js";
 import { motion } from "motion/react";
 import GlassMap from "./components/GlassMap.jsx";
+import WhatIf from "./components/WhatIf.jsx";
+import Compare from "./components/Compare.jsx";
+import Scenarios from "./components/Scenarios.jsx";
 import { ScoreBars, CriteriaRadar } from "./components/Charts.jsx";
 import BlurText from "./components/bits/BlurText.jsx";
 import CountUp from "./components/bits/CountUp.jsx";
@@ -42,6 +45,8 @@ export default function App() {
   const [tab, setTab] = useState("eliminated");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [base, setBase] = useState(null);
+  const rebase = useRef(false); // kayıtlı senaryo yüklenince "Ne olursa?" başlangıcı yenilensin
 
   useEffect(() => {
     api.meta()
@@ -73,6 +78,13 @@ export default function App() {
       const [r] = await Promise.all([api.analyze(payload), new Promise((ok) => setTimeout(ok, screen === "form" ? 1600 : 0))]);
       setRequest(payload);
       setResult(r);
+      // "Ne olursa?" kıyaslaması için formdan gelen ilk analiz başlangıç noktası olarak saklanır.
+      if (screen === "form" || rebase.current) {
+        rebase.current = false;
+        const t = r.ranking[0];
+        setBase({ req: { ...payload, usd_try: r.usd_try }, topId: t?.id ?? null, topLabel: t ? `${t.country} · ${t.marketplace}` : "kârlı rota yok",
+          profit: t?.monte_carlo.mean ?? null, elim: r.eliminated.length });
+      }
       // Yeni analizde ilk rota seçilir; yalnızca öncelik değişince kullanıcının seçimi korunur.
       setSelected((s) => (screen === "results" && r.ranking.some((x) => x.id === s) ? s : r.ranking[0]?.id ?? null));
       setScreen((s) => {
@@ -86,13 +98,21 @@ export default function App() {
     }
   }, [form, weights, screen]);
 
-  // Öncelikler değişince sıralama kendiliğinden güncellenir (what-if)
+  // Sonuç ekranında öncelikler, "Ne olursa?" sürgüleri ya da yüklenen senaryo değişince analiz kendiliğinden yenilenir.
   useEffect(() => {
-    if (!result) return;
-    const t = setTimeout(() => run(), 200);
+    if (!result || screen !== "results") return;
+    const t = setTimeout(() => run(), 250);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weights]);
+  }, [weights, form]);
+
+  const loadScenario = (s) => {
+    rebase.current = true;
+    setQuery(s.query);
+    setWeights(s.weights);
+    setForm(s.form);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Örnek işletme: formu doldurur ve analizi tek tıkla çalıştırır.
   const loadExample = (ex) => {
@@ -131,8 +151,8 @@ export default function App() {
                 <BlurText text="İhracata nereden başlamalı?" animateBy="words" delay={140} trigger="load" />
               </div>
               <motion.p className="lead" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                Üç kısa soruyu cevaplayın. Sistem 12 ülke ve 7 pazaryerinden oluşan 37 satış rotasını gerçek ticaret
-                verisiyle karşılaştırsın, size en uygununu gerekçesiyle önersin.
+                Üç kısa soruyu cevaplayın. Sistem {meta ? `${meta.countries.length} ülke ve ${meta.marketplaces.length} pazaryerinden oluşan ${meta.marketplaces.reduce((n, m) => n + m.countries.length, 0)}` : "onlarca"} satış
+                rotasını gerçek ticaret verisiyle karşılaştırsın, size en uygununu gerekçesiyle önersin.
               </motion.p>
               <ol className="how">
                 {HOW.map(([Icon, title, text], i) => (
@@ -227,6 +247,13 @@ export default function App() {
                 </div>
               )}
 
+              {base && (
+                <section className="card span-12">
+                  <div className="card-head"><h3>Ne olursa?</h3><span className="card-note">Fiyat, maliyet ya da kur değişirse öneri nasıl etkilenir?</span></div>
+                  <WhatIf form={form} setForm={setForm} base={base} first={first} row={row} eliminated={result.eliminated} loading={loading} />
+                </section>
+              )}
+
               {row && (
                 <section className="card span-5">
                   <div className="card-head"><h3>Seçili rotanın profili</h3><span className="card-note">{row.country} · {row.marketplace}</span></div>
@@ -254,6 +281,18 @@ export default function App() {
                     : <RouteMap countries={meta.countries} ranking={top} eliminated={result.eliminated} selected={selected} onSelect={pick} />}
                 </section>
               )}
+
+              {top.length > 1 && (
+                <section className="card span-12">
+                  <div className="card-head"><h3>Rota karşılaştırma</h3><span className="card-note">İki rotayı seçin, her kriterde hangisinin önde olduğunu görün</span></div>
+                  <Compare rows={top} criteria={meta.criteria} />
+                </section>
+              )}
+
+              <section className="card span-12">
+                <div className="card-head"><h3>Kayıtlı senaryolar</h3><span className="card-note">Farklı denemeleri kaydedip yan yana karşılaştırın</span></div>
+                <Scenarios form={form} weights={weights} criteria={meta.criteria} query={query} request={request} result={result} product={product} onLoad={loadScenario} />
+              </section>
 
               <section className="card span-12">
                 <div className="card-head"><h3>Daha fazla analiz</h3></div>

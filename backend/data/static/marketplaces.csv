@@ -1,8 +1,12 @@
 id,name,countries,commission_pct,per_item_fee_usd,monthly_fee_usd,handmade_only,allows_food,tr_support
-amazon,Amazon,DEU;NLD;FRA;ITA;ESP;POL;GBR;USA;CAN;ARE;SAU;JPN,15,0,40,0,1,1
-etsy,Etsy,DEU;NLD;FRA;ITA;ESP;POL;GBR;USA;CAN;ARE;JPN,10.5,0.2,0,1,0,0
-ebay,eBay,DEU;FRA;ITA;ESP;GBR;USA;CAN,13,0.4,0,0,0,0
+amazon,Amazon,DEU;NLD;FRA;ITA;ESP;POL;GBR;USA;CAN;ARE;SAU;JPN;BEL;SWE;AUS,15,0,40,0,1,1
+etsy,Etsy,DEU;NLD;FRA;ITA;ESP;POL;GBR;USA;CAN;ARE;JPN;AUT;BEL;SWE;AUS,10.5,0.2,0,1,0,0
+ebay,eBay,DEU;FRA;ITA;ESP;GBR;USA;CAN;AUT;BEL;AUS,13,0.4,0,0,0,0
 noon,noon,ARE;SAU,12,0,0,0,1,0
-trendyol,Trendyol Global,DEU;ARE;SAU,18,0,0,0,1,1
+trendyol,Trendyol Global,DEU;AUT;NLD;BEL;ROU;ARE;SAU;KWT;QAT;AZE,18,0,0,0,1,1
 allegro,Allegro,POL,10,0,0,0,1,0
-bol,bol.com,NLD,15,1,0,0,1,0
+bol,bol.com,NLD;BEL,15,1,0,0,1,0
+kaufland,Kaufland,DEU;AUT;POL;FRA;ITA,12,0,43,0,1,0
+cdiscount,Cdiscount,FRA,15,0,43,0,1,0
+emag,eMAG,ROU,15,0,0,0,1,0
+walmart,Walmart,USA,15,0,0,0,1,0

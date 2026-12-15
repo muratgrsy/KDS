@@ -120,6 +120,7 @@ class Engine:
                     "id": f"{iso3}-{mp.id}", "iso3": iso3, "country": c.name_tr, "marketplace": mp["name"],
                     "mp_id": mp.id, "breakdown": {k: float(v) for k, v in det.items()}, "monte_carlo": mc,
                     "warnings": warns,
+                    "break_even_price": profit.break_even_price(cost_usd, req["weight_kg"], *args),
                 }
                 if out:
                     eliminated.append({**row, "reasons": reasons})
@@ -167,8 +168,9 @@ class Engine:
         result["sensitivity"] = {
             "stability": sens["stability"],
             "base_top": kept[sens["base_top"]]["id"],
+            "base_lead": sens["base_lead"],
             "criteria": [{"key": KEYS[c["criterion"]],
-                          "runs": [{"factor": r["factor"], "top": kept[r["top"]]["id"]} for r in c["runs"]]}
+                          "runs": [{"factor": r["factor"], "top": kept[r["top"]]["id"], "lead": r["lead"]} for r in c["runs"]]}
                          for c in sens["criteria"]],
         }
         return result

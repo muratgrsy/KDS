@@ -1,7 +1,9 @@
 """REST API.  Çalıştırma:  uvicorn main:app --reload --port 8000"""
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from analysis import mcdm
@@ -73,3 +75,9 @@ def ahp(req: AHPRequest):
     if n < 2 or any(len(r) != n for r in req.matrix) or any(v <= 0 for r in req.matrix for v in r):
         raise HTTPException(400, "Matris kare ve pozitif olmalı")
     return mcdm.ahp(req.matrix)
+
+
+# Yayında derlenmiş arayüzü de bu sunucu verir (API rotalarından sonra bağlanmalı)
+DIST = Path(__file__).parents[1] / "frontend" / "dist"
+if DIST.exists():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="web")

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: e-ihracat-pusulasi
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /api/meta

@@ -9,6 +9,14 @@ MP = {"name": "Amazon", "handmade_only": 0, "allows_food": 1, "monthly_fee_usd":
 FOOD = {"is_food": 1, "hs4": "1509"}
 
 
+def test_electronics_and_toys_get_compliance_warnings():
+    eu = country("DEU", "AB Gümrük Birliği")
+    _, _, w = rules.evaluate({"country": eu, "mp": MP, "expected_profit": 5}, {"is_food": 0, "hs4": "8518"}, USER)
+    assert any("CE" in x and "WEEE" in x for x in w)
+    _, _, w = rules.evaluate({"country": country("USA", "Yok"), "mp": MP, "expected_profit": 5}, {"is_food": 0, "hs4": "9503"}, USER)
+    assert any("CPSC" in x for x in w)
+
+
 def country(iso3, agreement):
     return {"iso3": iso3, "zone": "AB", "lang": "en", "trade_agreement": agreement}
 

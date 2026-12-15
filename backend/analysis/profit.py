@@ -21,6 +21,14 @@ def unit_profit(price_usd, cost_usd, weight_kg, country, zone, mp, duty_pct, mon
     }
 
 
+def break_even_price(cost_usd, weight_kg, country, zone, mp, duty_pct, monthly_capacity):
+    """Birim kârı sıfırlayan satış fiyatı (USD). Kâr fiyatla doğrusal: p·(1/(1+KDV) − komisyon) − sabitler = 0."""
+    p = unit_profit(1.0, cost_usd, weight_kg, country, zone, mp, duty_pct, monthly_capacity)
+    fixed_costs = p["shipping"] + p["duty"] + p["fixed_fee"] + p["cost"] + mp["per_item_fee_usd"]
+    slope = 1 / (1 + country["vat_pct"] / 100) - mp["commission_pct"] / 100
+    return float(fixed_costs / slope) if slope > 0 else None  # komisyon+KDV fiyatın tamamını yiyorsa başabaş yok
+
+
 def monte_carlo(price_usd, cost_try, usd_try, weight_kg, country, zone, mp, duty_pct, monthly_capacity,
                 risk=None, seed=42):
     """Kur, kargo ve satış fiyatı belirsizliği altında birim kâr dağılımı."""
