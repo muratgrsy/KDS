@@ -62,3 +62,9 @@ Her bölümün ayrıntılı anlatımı için: [docs/SITE_REHBERI.md](docs/SITE_R
 - **Gerçek veri:** UN Comtrade ithalat istatistikleri 2015–2024 (20 ülke × 161 ürün, Dünya'dan ve Türkiye'den; 11 pazaryeriyle 63 rota), Dünya Bankası göstergeleri (kişi başı GSYH, nüfus, internet kullanımı, LPI), TCMB USD/TRY kuru.
 - **Yaklaşık statik değerler** (`data/static`): pazaryeri komisyonları, kargo bölge ücretleri, KDV ve gümrük oranları. Raporda yaklaşık olduklarını belirtin; ABD gümrük oranları 2025'ten beri sık değiştiği için doğrulanmalıdır. Kaufland, Cdiscount, eMAG ve Walmart'ın Türkiye'den satıcı kabulü ve ücretleri de başvuru öncesi kontrol edilmelidir.
 - Comtrade verisini yenilemek için `data/raw/comtrade.csv` dosyasını silip `etl.py`'yi tekrar çalıştırın.
+
+## Yayına alma
+
+Kökteki `Dockerfile` arayüzü derler ve FastAPI ile birlikte tek serviste sunar (`/` site, `/api` API). `render.yaml` ile Render'da ücretsiz yayınlanır: Render → New → Blueprint → bu repo. Render `main` dalını izler; develop → main PR'ı birleşince site kendiliğinden güncellenir. Ücretsiz planda 15 dk hareketsizlikten sonra servis uyur, ilk açılış ~1 dk sürebilir.
+
+Localde denemek için: `docker build -t kds . && docker run -p 8000:8000 kds`
