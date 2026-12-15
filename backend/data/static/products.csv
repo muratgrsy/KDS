@@ -1,41 +1,162 @@
 hs4,name_tr,is_food,keywords
-6912,Seramik sofra ve mutfak eşyası,0,seramik çini kupa fincan tabak kase çömlek porselen olmayan toprak mutfak sofra el yapımı
-6913,Seramik süs eşyası ve biblo,0,seramik çini biblo heykelcik süs dekorasyon vazo hediyelik
-6302,Ev tekstili (havlu ve nevresim),0,havlu peştemal nevresim çarşaf yatak örtüsü masa örtüsü pamuk ev tekstili banyo
-5701,El dokuma halı ve kilim,0,halı kilim el dokuma düğümlü yün ipek yolluk
-5702,Makine halısı ve dokuma kilim,0,halı kilim dokuma makine halısı paspas
-6109,Tişört ve atlet,0,tişört t-shirt atlet örme pamuk giyim
-6204,Kadın takım elbise ve elbise,0,kadın elbise etek ceket pantolon takım giyim moda
-6403,Deri ayakkabı,0,ayakkabı deri bot çizme terlik sandalet
-4202,Çanta ve cüzdan,0,çanta cüzdan valiz sırt çantası el çantası deri kartlık
-7113,Altın ve gümüş mücevher,0,mücevher takı altın gümüş yüzük kolye bilezik küpe
-7117,Bijuteri,0,bijuteri takı kolye küpe bileklik aksesuar imitasyon
-3304,Makyaj ve cilt bakım ürünleri,0,kozmetik krem makyaj cilt bakım serum ruj
-3401,Sabun,0,sabun zeytinyağlı sabun doğal sabun el yapımı banyo
-1509,Zeytinyağı,1,zeytinyağı sızma natürel yağ zeytin
-0802,Fındık ve kabuklu yemişler,1,fındık fıstık badem ceviz antep fıstığı kuruyemiş
-0813,Kuru meyve,1,kuru kayısı kuru incir kuru meyve kuru erik
-1704,Şekerleme ve lokum,1,lokum şekerleme helva pestil köme akide
-0902,Çay,1,çay siyah çay yeşil çay bitki çayı
-9403,Mobilya,0,mobilya sandalye masa dolap ahşap mobilya raf
-9405,Aydınlatma ve lamba,0,lamba avize aydınlatma mozaik lamba abajur
-7013,Cam eşya,0,cam bardak sürahi cam süs kristal
-4420,Ahşap süs ve kutu,0,ahşap kutu ahşap süs oyma tahta hediyelik
-6110,Kazak ve hırka,0,kazak hırka süveter triko örgü yün kapüşonlu sweatshirt giyim
+6109,Tişört ve atlet,0,tişört t-shirt tshirt atlet body crop baskılı tişört oversize pamuklu tişört örme üst giyim
+6110,Kazak ve hırka,0,kazak hırka süveter triko örgü yün kapüşonlu sweatshirt polar yelek
+6105,Erkek polo yaka ve örme gömlek,0,polo yaka erkek örme gömlek lakost tişört golf gömlek
+6205,Erkek gömlek,0,erkek gömlek dokuma gömlek keten gömlek oduncu gömlek klasik gömlek
+6206,Kadın gömlek ve bluz,0,kadın gömlek bluz tunik şifon bluz kadın üst
+6203,Erkek pantolon ve takım elbise,0,erkek pantolon kot pantolon jean takım elbise blazer ceket şort erkek takım
+6204,Kadın elbise ve etek,0,kadın elbise etek ceket pantolon takım abiye tesettür giyim moda
+6104,Kadın örme elbise ve tayt,0,örme elbise tayt kadın eşofman altı örme etek jarse
+6201,Erkek mont ve kaban,0,erkek mont kaban parka yağmurluk şişme mont rüzgarlık palto
+6202,Kadın mont ve kaban,0,kadın mont kaban trençkot palto kadın parka şişme mont
+6112,Eşofman ve spor giyim,0,eşofman spor giyim eşofman takımı tayt kayak giyim spor kıyafet
+6211,Mayo ve bikini,0,mayo bikini haşema deniz plaj giyim
+6107,Erkek iç çamaşırı ve pijama,0,erkek iç çamaşırı boxer külot erkek pijama bornoz
+6108,Kadın iç çamaşırı ve gecelik,0,kadın külot gecelik pijama sabahlık iç giyim kombinezon
+6212,Sütyen ve korse,0,sütyen korse büstiyer jartiyer toparlayıcı
+6115,Çorap,0,çorap külotlu çorap soket patik spor çorap
+6111,Bebek giyimi,0,bebek giyim zıbın tulum bebek kıyafeti body organik pamuk bebek seti
 6214,Şal ve eşarp,0,şal eşarp fular ipek eşarp yazma başörtüsü atkı
-6211,Mayo ve bikini,0,mayo bikini deniz plaj giyim haşema eşofman
-6111,Bebek giyimi,0,bebek giyim zıbın tulum bebek kıyafeti body organik pamuk
-4203,Deri giyim ve eldiven,0,deri ceket deri mont deri eldiven kemer deri giyim
-0409,Bal,1,bal çam balı çiçek balı petek bal kestane balı
-0901,Kahve,1,kahve türk kahvesi çekirdek kahve kavrulmuş kahve
-0904,Pul biber ve kırmızı biber,1,pul biber isot kırmızı biber toz biber acı biber kurusu
-0910,Baharat ve kekik,1,baharat kekik zerdeçal safran defne yaprağı zencefil
-1806,Çikolata,1,çikolata kakao fındıklı çikolata pralin bitter çikolata
-2008,Fındık ezmesi ve işlenmiş kuruyemiş,1,fındık ezmesi fıstık ezmesi kavrulmuş kuruyemiş krokan tahin olmayan ezme
-3406,Mum,0,mum kokulu mum dekoratif mum soya mumu el yapımı mum
+6505,Şapka ve bere,0,şapka bere kep kasket hasır şapka bone
+6216,Eldiven,0,eldiven örgü eldiven kışlık eldiven iş eldiveni
+4203,Deri giyim ve kemer,0,deri ceket deri mont deri eldiven kemer deri giyim
+6403,Deri ayakkabı,0,deri ayakkabı klasik ayakkabı bot çizme loafer deri sandalet erkek ayakkabı kadın ayakkabı
+6404,Spor ayakkabı (sneaker),0,spor ayakkabı sneaker koşu ayakkabısı tenis ayakkabısı kanvas ayakkabı yürüyüş ayakkabısı
+6402,Terlik ve plastik ayakkabı,0,terlik plaj terliği parmak arası sandalet kauçuk ayakkabı yağmur çizmesi crocs
+6405,Diğer ayakkabılar,0,ev terliği keçe ayakkabı kumaş ayakkabı espadril
+6406,Ayakkabı parçaları,0,ayakkabı tabanı saya taban iç taban ayakkabı malzemesi
+4202,Çanta ve cüzdan,0,çanta cüzdan valiz bavul sırt çantası el çantası deri çanta kartlık laptop çantası
+9004,Gözlük,0,güneş gözlüğü gözlük çerçevesi okuma gözlüğü
+9102,Kol saati,0,kol saati saat kadın saat erkek saat
+7113,Altın ve gümüş mücevher,0,mücevher takı altın gümüş yüzük kolye bilezik küpe pırlanta
+7117,Bijuteri,0,bijuteri takı kolye küpe bileklik aksesuar imitasyon tespih
+9615,Tarak ve saç tokası,0,tarak saç tokası saç bandı toka firkete
+3304,Makyaj ve cilt bakım ürünleri,0,kozmetik krem makyaj cilt bakım serum ruj fondöten güneş kremi
+3303,Parfüm ve kolonya,0,parfüm kolonya esans koku eau de parfum limon kolonyası
+3305,Saç bakım ürünleri,0,şampuan saç kremi saç bakım saç yağı saç maskesi saç boyası
+3306,Ağız ve diş bakımı,0,diş macunu ağız gargarası diş ipi ağız bakım
+3307,Tıraş ürünleri ve deodorant,0,tıraş köpüğü deodorant oda kokusu tıraş kremi koku çubuğu
+3401,Sabun,0,sabun zeytinyağlı sabun doğal sabun el yapımı sabun sıvı sabun
+3301,Esansiyel yağlar ve gül yağı,0,esansiyel yağ uçucu yağ gül yağı lavanta yağı aromaterapi
+3402,Deterjan ve temizlik ürünleri,0,deterjan çamaşır deterjanı bulaşık deterjanı temizlik ürünü yüzey temizleyici
+9603,Fırça ve süpürge,0,fırça diş fırçası makyaj fırçası boya fırçası süpürge paspas
+8510,Tıraş makinesi ve epilatör,0,tıraş makinesi epilatör saç kesme makinesi düzeltici
+8516,Saç kurutma makinesi ve elektrikli ev aletleri,0,saç kurutma makinesi fön makinesi saç düzleştirici ütü su ısıtıcısı kettle fırın tost makinesi
+8509,Mutfak robotu ve blender,0,blender mutfak robotu mikser rondo meyve sıkacağı
+8450,Çamaşır makinesi,0,çamaşır makinesi beyaz eşya kurutma makinesi
+8418,Buzdolabı,0,buzdolabı derin dondurucu soğutucu
+8415,Klima,0,klima split klima iklimlendirme
+8414,Vantilatör ve aspiratör,0,vantilatör aspiratör fan davlumbaz kompresör
+8517,Cep telefonu ve akıllı saat,0,cep telefonu akıllı telefon akıllı saat akıllı bileklik modem router
+8518,Kulaklık ve hoparlör,0,kulaklık hoparlör bluetooth kulaklık mikrofon ses sistemi
+8471,Bilgisayar ve dizüstü,0,bilgisayar dizüstü laptop tablet monitör klavye fare
+8473,Bilgisayar parçaları,0,bilgisayar parçası anakart ekran kartı bilgisayar aksamı
+8504,Şarj aleti ve adaptör,0,şarj aleti adaptör güç kaynağı trafo şarj cihazı
+8507,Akü ve pil,0,akü pil powerbank lityum batarya şarjlı pil araba aküsü
+8523,Hafıza kartı ve USB bellek,0,hafıza kartı usb bellek flash bellek ssd
+8525,Kamera,0,kamera güvenlik kamerası web kamerası aksiyon kamerası
+8528,Televizyon ve monitör,0,televizyon tv monitör projeksiyon
+8539,Ampul ve LED,0,ampul led ampul led aydınlatma floresan
+8544,Kablo,0,kablo şarj kablosu usb kablo elektrik kablosu hdmi kablo
+8536,Priz ve sigorta,0,priz anahtar sigorta fiş elektrik prizi uzatma
+9504,Oyun konsolu ve masa oyunları,0,oyun konsolu masa oyunu okey takımı tavla iskambil oyun kartı
+9503,Oyuncak,0,oyuncak ahşap oyuncak peluş oyuncak bebek eğitici oyuncak yapboz lego
+9505,Parti ve yılbaşı süsleri,0,yılbaşı süsü parti malzemesi balon doğum günü süsü kostüm
+8715,Bebek arabası,0,bebek arabası puset
+9619,Bebek bezi ve hijyenik ped,0,bebek bezi hijyenik ped yetişkin bezi
+9506,Spor ve fitness ekipmanı,0,spor ekipmanı dambıl fitness yoga matı top kamp malzemesi kayak raket
+9507,Olta ve balıkçılık,0,olta balık oltası makara balıkçılık malzemesi
+6306,Çadır ve branda,0,çadır branda tente kamp çadırı şezlong örtüsü
+8712,Bisiklet,0,bisiklet dağ bisikleti çocuk bisikleti
+8714,Bisiklet ve motosiklet parçaları,0,bisiklet parçası jant pedal zincir motosiklet parçası
+8708,Araç yedek parçası,0,araç yedek parçası oto yedek parça araba parçası tampon amortisör egzoz şanzıman debriyaj fren diski
+4011,Araç lastiği,0,lastik oto lastiği kış lastiği araba lastiği motosiklet lastiği
+6813,Fren balatası,0,fren balatası balata disk balata fren pabucu
+8421,Filtre,0,filtre yağ filtresi hava filtresi su arıtma filtresi yakıt filtresi
+8511,Buji ve marş motoru,0,buji marş motoru alternatör ateşleme bobini
+8512,Far ve silecek,0,far stop lambası silecek araç aydınlatma sinyal lambası
+8482,Rulman,0,rulman bilye makaralı rulman
+8409,Motor parçaları,0,motor parçası piston segman silindir kapağı
+4016,Kauçuk conta ve paspas,0,conta kauçuk paspas oto paspas lastik conta o-ring
+8301,Kilit ve anahtar,0,kilit asma kilit kapı kilidi anahtar kasa
+8302,Menteşe ve mobilya aksesuarı,0,menteşe kulp mobilya aksesuarı ray tekerlek
+8205,El aletleri,0,el aleti tornavida pense çekiç anahtar takımı
+8467,Elektrikli el aletleri,0,matkap şarjlı matkap taşlama spiral testere elektrikli el aleti
+8201,Bahçe aletleri,0,bahçe aleti kürek tırmık budama makası çapa
+8481,Musluk ve vana,0,musluk batarya vana duş başlığı lavabo bataryası
+6910,Lavabo ve klozet,0,lavabo klozet seramik banyo vitrifiye pisuar
+7324,Banyo aksesuarları,0,banyo aksesuarı havluluk sabunluk paslanmaz banyo duş teknesi
+6907,Seramik karo ve fayans,0,seramik karo fayans yer karosu çini karo
+6802,Mermer ve doğal taş,0,mermer doğal taş traverten granit oniks taş masa
+7009,Ayna,0,ayna duvar aynası makyaj aynası dekoratif ayna
+9403,Mobilya,0,mobilya masa dolap gardırop ahşap mobilya raf komodin tv ünitesi
+9401,Koltuk ve sandalye,0,koltuk sandalye kanepe ofis koltuğu berjer puf
+9404,Yatak ve yastık,0,yatak yastık yorgan uyku seti şilte
+9405,Aydınlatma ve lamba,0,lamba avize aydınlatma mozaik lamba abajur aplik
+6302,Havlu ve nevresim,0,havlu peştemal nevresim çarşaf masa örtüsü pamuk ev tekstili banyo bornoz
+6303,Perde,0,perde tül stor perde fon perde
+6304,Yatak örtüsü ve kırlent,0,yatak örtüsü pike kırlent kılıfı koltuk örtüsü dekoratif yastık
+6301,Battaniye ve pike,0,battaniye polar battaniye bebek battaniyesi pike
+5701,El dokuma halı ve kilim,0,el dokuma halı kilim düğümlü yün ipek halı hereke
+5702,Dokuma halı ve kilim,0,dokuma halı makine kilimi paspas yolluk
+5703,Makine halısı,0,makine halısı tafting halı salon halısı çocuk halısı yolluk
+6307,Hazır tekstil ürünleri,0,maske önlük toz bezi bayrak tekstil ürünü kumaş çanta
+6912,Seramik sofra ve mutfak eşyası,0,seramik çini kupa fincan tabak kase çömlek mutfak sofra el yapımı
+6911,Porselen sofra takımı,0,porselen yemek takımı porselen tabak kahve fincanı takımı
+6913,Seramik süs eşyası,0,seramik süs biblo heykelcik dekorasyon vazo hediyelik
+7013,Cam eşya,0,cam bardak sürahi cam süs kristal çay bardağı
+7010,Cam kavanoz ve şişe,0,cam kavanoz cam şişe saklama kabı
+7323,Çelik tencere ve mutfak eşyası,0,tencere tava çaydanlık düdüklü tencere çelik mutfak eşyası süzgeç
+7615,Alüminyum mutfak eşyası,0,alüminyum tencere döküm tava alüminyum tepsi
 7418,Bakır mutfak eşyası,0,bakır cezve bakır tencere bakır tepsi bakır sahan dövme bakır
-6702,Yapay çiçek,0,yapay çiçek yapay bitki kuru çiçek aranjman dekoratif çiçek
+8215,Çatal kaşık takımı,0,çatal kaşık bıçak takımı servis takımı
+8211,Bıçak,0,bıçak mutfak bıçağı çakı şef bıçağı
+3924,Plastik mutfak ve ev eşyası,0,plastik saklama kabı plastik mutfak eşyası beslenme çantası sepet
+3926,Plastik ürünler,0,plastik ürün plastik aksesuar telefon kılıfı organizer
+3923,Plastik ambalaj,0,plastik ambalaj poşet şişe kapak streç
+4819,Karton kutu ve ambalaj,0,karton kutu koli hediye kutusu ambalaj kutusu
+4420,Ahşap süs ve kutu,0,ahşap kutu ahşap süs oyma tahta hediyelik ahşap tepsi
+6702,Yapay çiçek,0,yapay çiçek yapay bitki kuru çiçek aranjman
+3406,Mum,0,mum kokulu mum dekoratif mum soya mumu
 9701,Tablo ve resim,0,tablo resim yağlı boya ebru tuval sanat eseri minyatür
-9503,Oyuncak,0,oyuncak ahşap oyuncak peluş bebek eğitici oyuncak yapboz
-3303,Parfüm,0,parfüm kolonya esans koku eau de parfum
-3305,Saç bakım ürünleri,0,şampuan saç kremi saç bakım saç yağı saç maskesi
+9703,Heykel,0,heykel büst figür sanat heykeli
+4901,Kitap,0,kitap roman ders kitabı basılı kitap
+4820,Defter ve kırtasiye,0,defter ajanda bloknot not defteri kırtasiye
+9608,Kalem,0,kalem tükenmez kalem dolma kalem keçeli kalem
+4911,Poster ve baskı,0,poster baskı takvim kartpostal katalog
+9202,Telli çalgılar,0,bağlama saz ud gitar keman kanun cura
+9206,Vurmalı çalgılar,0,darbuka davul bendir def zil
+9205,Nefesli çalgılar,0,ney zurna kaval flüt klarnet
+2309,Evcil hayvan maması,0,kedi maması köpek maması evcil hayvan maması kuş yemi
+4201,Evcil hayvan tasması ve eyer,0,tasma kedi tasması köpek tasması eyer gezdirme kayışı
+9021,Ortopedik ürünler,0,ortopedik korse dizlik bileklik tabanlık ortez
+3005,Yara bandı ve sargı,0,yara bandı sargı bezi gazlı bez flaster
+2106,Gıda takviyesi,1,gıda takviyesi vitamin protein tozu pekmez pestil
+1509,Zeytinyağı,1,zeytinyağı sızma natürel yağ zeytin yağı
+2005,Zeytin ve sebze konservesi,1,siyah zeytin yeşil zeytin konserve sebze közlenmiş biber sarma
+2001,Turşu,1,turşu sirkeli turşu kornişon
+2002,Domates salçası,1,domates salçası biber salçası salça
+2007,Reçel ve marmelat,1,reçel marmelat meyve ezmesi gül reçeli
+0802,Fındık ve kabuklu yemişler,1,fındık fıstık badem ceviz antep fıstığı kuruyemiş
+0804,Kuru incir ve hurma,1,kuru incir incir hurma
+0806,Kuru üzüm,1,kuru üzüm sultani üzüm
+0813,Kuru kayısı ve kuru meyve,1,kuru kayısı kuru erik kuru meyve karışık kuru meyve
+0712,Kurutulmuş sebze,1,kuru biber kuru patlıcan kurutulmuş domates kuru sebze dolmalık
+0713,Kuru baklagil,1,mercimek nohut fasulye kuru baklagil
+2008,Fındık ezmesi ve tahin,1,fındık ezmesi fıstık ezmesi tahin kavrulmuş kuruyemiş krokan
+1704,Lokum ve şekerleme,1,lokum şekerleme helva köme akide pişmaniye
+1806,Çikolata,1,çikolata kakao fındıklı çikolata pralin bitter çikolata
+1905,Bisküvi ve baklava,1,bisküvi kraker gofret baklava kurabiye ekmek galeta
+1902,Makarna,1,makarna erişte mantı şehriye kuskus
+1904,Müsli ve gevrek,1,müsli mısır gevreği bulgur granola
+2103,Sos ve baharat karışımı,1,sos ketçap mayonez nar ekşisi hardal
+2009,Meyve suyu,1,meyve suyu nar suyu vişne suyu
+2202,Gazlı içecek ve soda,1,gazlı içecek soda maden suyu enerji içeceği
+0409,Bal,1,bal çam balı çiçek balı petek bal kestane balı
+0901,Kahve,1,kahve türk kahvesi çekirdek kahve kavrulmuş kahve filtre kahve
+2101,Hazır kahve ve çay özütü,1,hazır kahve granül kahve kahve karışımı 3ü1 arada
+0902,Çay,1,çay siyah çay yeşil çay rize çayı
+1211,Şifalı bitkiler ve bitki çayı,1,bitki çayı ıhlamur adaçayı papatya şifalı bitki
+0904,Pul biber ve kırmızı biber,1,pul biber isot kırmızı biber toz biber
+0909,Kimyon ve anason,1,kimyon anason çörek otu rezene
+0910,Baharat ve kekik,1,baharat kekik zerdeçal safran defne yaprağı zencefil

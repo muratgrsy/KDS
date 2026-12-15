@@ -15,7 +15,11 @@ FOOD_REG = {
     "KWT": "Kuveyt'e gıda ihracatında Gıda ve Beslenme Kurumu ürün kaydı ve helal sertifikası istenir.",
     "AZE": "Azerbaycan'a gıda ihracatında AGTA (Gıda Güvenliği Ajansı) uygunluk belgesi gerekir.",
 }
-COSMETIC_HS = {"3303", "3304", "3305", "3401"}
+COSMETIC_HS = {"3303", "3304", "3305", "3306", "3307", "3401"}
+TOY_HS = {"9503", "9504", "9505"}
+# Elektrikli/elektronik ürünler: 84-85. fasılların tüketici ürünleri
+ELECTRIC_HS = {"8414", "8415", "8418", "8450", "8467", "8471", "8473", "8504", "8507", "8509", "8510", "8516",
+               "8517", "8518", "8523", "8525", "8528", "8536", "8539", "8544"}
 
 
 def evaluate(alt, product, user):
@@ -40,6 +44,16 @@ def evaluate(alt, product, user):
         warnings.append("AB'ye gıda ihracatında sağlık sertifikası ve AB gıda etiketleme kuralları geçerlidir.")
     if product["hs4"] in COSMETIC_HS and is_eu:
         warnings.append("AB'de kozmetik ürünler CPNP portalına bildirilmeli ve AB'de bir sorumlu kişi atanmalıdır.")
+    if product["hs4"] in ELECTRIC_HS:
+        if is_eu or c["iso3"] == "GBR":
+            warnings.append("Elektrikli/elektronik ürünlerde CE (Birleşik Krallık'ta UKCA) işareti ve atık elektronik (WEEE) kaydı gerekir.")
+        elif c["iso3"] in ("USA", "CAN"):
+            warnings.append("Elektronik ürünlerde FCC/ISED uygunluğu ve elektrik güvenliği sertifikası istenir.")
+    if product["hs4"] in TOY_HS:
+        if is_eu or c["iso3"] == "GBR":
+            warnings.append("Oyuncaklarda CE işareti ve EN 71 güvenlik testleri zorunludur.")
+        elif c["iso3"] == "USA":
+            warnings.append("ABD'de oyuncaklar için CPSC uyumluluğu ve çocuk ürünü sertifikası (CPC) gerekir.")
     if c["lang"] not in user["languages"] and "en" not in user["languages"] and not mp["tr_support"]:
         warnings.append(f"Müşteri desteği için {c['lang'].upper()} veya İngilizce dil desteği gerekecek.")
     if c["iso3"] == "USA":

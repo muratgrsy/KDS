@@ -85,3 +85,8 @@ def test_hs_match_turkish_suffixes():
     assert m.match("çam balı")[0]["hs"] == "0409"
     assert m.match("bakır cezve")[0]["hs"] == "7418"
     assert m.match("ipek eşarp")[0]["hs"] == "6214"
+    # Genişletilmiş ürün yelpazesi (ayakkabı, tekstil, elektronik, otomotiv, gıda)
+    for q, hs in [("spor ayakkabı", "6404"), ("tişört", "6109"), ("türk kahvesi", "0901"),
+                  ("araba yedek parçası", "8708"), ("fren balatası", "6813"), ("kulaklık", "8518"),
+                  ("kedi maması", "2309"), ("darbuka", "9206"), ("kuru incir", "0804"), ("bebek arabası", "8715")]:
+        assert m.match(q)[0]["hs"] == hs, q
