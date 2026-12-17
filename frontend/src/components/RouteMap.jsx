@@ -10,7 +10,11 @@ const ISTANBUL = [28.98, 41.01];
 const COMTRADE_TO_ISO = { 251: 250, 842: 840 };
 const isoId = (m49) => String(COMTRADE_TO_ISO[m49] ?? m49).padStart(3, "0");
 
-const land = feature(world, world.objects.countries).features.filter((f) => f.id !== "010"); // Antarktika hariç
+// Fransa'nın geometrisi Fransız Guyanası'nı da içerir; analiz yalnızca Avrupa'daki Fransa için, o yüzden Avrupa dışı parçaları at.
+const europeOnly = (f) => ({ ...f, geometry: { ...f.geometry, coordinates: f.geometry.coordinates.filter((poly) => poly[0][0][0] > -30) } });
+const land = feature(world, world.objects.countries).features
+  .filter((f) => f.id !== "010") // Antarktika hariç
+  .map((f) => (f.id === "250" && f.geometry.type === "MultiPolygon" ? europeOnly(f) : f));
 
 export default function RouteMap({ countries, ranking, eliminated, selected, onSelect }) {
   const { projection, path } = useMemo(() => {
