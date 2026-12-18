@@ -48,7 +48,7 @@ Testler: `cd backend && .venv\Scripts\python -m pytest -q`
 
 ## Arayüz
 
-Her bölümün ayrıntılı anlatımı için: [docs/SITE_REHBERI.md](docs/SITE_REHBERI.md)
+Her bölümün ayrıntılı anlatımı için: [docs/SITE_REHBERI.md](docs/SITE_REHBERI.md). Her kutu, grafik ve tablonun ne gösterdiği, verisinin nereden geldiği ve "ne olursa" durumları için: [docs/PROJE_RAPORU.md](docs/PROJE_RAPORU.md)
 
 - **Ne olursa? / Rota karşılaştırma / Kayıtlı senaryolar:** fiyat-maliyet-kur sürgüleri ve başabaş fiyatı; iki rotanın yan yana kıyası; denemelerin kaydedilip karşılaştırılması.
 - **Öneri şeridi:** birinci rota, beklenen kâr, zarar olasılığı ve sonraki seçenekler; "Raporu yazdır / PDF" gerekçeli A4 rapor üretir.

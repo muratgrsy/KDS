@@ -1,5 +1,6 @@
 """Karar motoru: veriyi yükler, modelleri kurar ve Ele -> Puanla -> Sırala akışını çalıştırır."""
 import sqlite3
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from sklearn.preprocessing import StandardScaler
 from analysis import forecast, mcdm, profit, rules
 from analysis.hs_match import HSMatcher
 from analysis.trade_models import GravityModel, haversine_km, relative_market_share
+from etl import fetch_usdtry
 
 DATA = Path(__file__).parent / "data"
 ISTANBUL = (41.01, 28.98)
@@ -52,6 +54,9 @@ class Engine:
             meta = pd.read_sql("select * from meta", con).set_index("key")
         self.usd_try = meta.value.get("usd_try")
         self.usd_try_date = meta.date.get("usd_try")
+        # Kur her açılışta TCMB'den canlı alınır (TCMB ~10 sn sürebildiği için arka planda);
+        # gelene kadar ya da internet yoksa ETL'de kaydedilen kur kullanılır.
+        threading.Thread(target=self._refresh_rate, daemon=True).start()
         self.etl_time = meta.date.get("etl_time")
 
         c = self.countries
@@ -70,6 +75,11 @@ class Engine:
         self.rms = self.rms.set_index(["iso3", "hs"])
 
         self.clusters = self._cluster()
+
+    def _refresh_rate(self):
+        rate, rate_date = fetch_usdtry(timeout=20)
+        if rate:
+            self.usd_try, self.usd_try_date = rate, rate_date
 
     # ---------- Modeller ----------
     def _cluster(self):

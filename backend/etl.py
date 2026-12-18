@@ -86,9 +86,9 @@ def fetch_worldbank(countries):
     return out
 
 
-def fetch_usdtry():
+def fetch_usdtry(timeout=30):
     try:
-        r = requests.get("https://www.tcmb.gov.tr/kurlar/today.xml", timeout=30)
+        r = requests.get("https://www.tcmb.gov.tr/kurlar/today.xml", timeout=timeout)
         r.raise_for_status()
         cur = ET.fromstring(r.content).find(".//Currency[@CurrencyCode='USD']")
         return float(cur.find("ForexSelling").text), ET.fromstring(r.content).get("Date")
